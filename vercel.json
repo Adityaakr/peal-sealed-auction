@@ -4,6 +4,7 @@
   "buildCommand": "npm run web:build",
   "outputDirectory": "apps/web/dist",
   "framework": null,
+  "git": { "deploymentEnabled": false },
   "rewrites": [
     { "source": "/judge", "destination": "/judge.html" },
     { "source": "/rest/qorechain/pqc/v1/:path*", "destination": "https://api-testnet.qore.host/qorechain/pqc/v1/:path*" },
