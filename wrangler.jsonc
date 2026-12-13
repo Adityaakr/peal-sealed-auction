@@ -1,0 +1,17 @@
+// Cloudflare Workers (free plan) hosting for the web app: see docs/deploy.md.
+// vercel.json stays the source of the rewrites and headers; cloudflare/worker.js reads it.
+{
+  "$schema": "https://unpkg.com/wrangler@4.173.1/config-schema.json",
+  "name": "peal-sealed-auction",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "apps/web/dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    // Only the proxied routes run the Worker; static files are served directly (free, uncounted).
+    "run_worker_first": ["/rest/*", "/rpc", "/rpc/*"]
+  }
+}

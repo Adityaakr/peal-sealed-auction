@@ -4,13 +4,13 @@
 
 Video - https://drive.google.com/file/d/1TkrkYxJJAGdvRp98rkmLWtGyvVznzdA3/view?usp=sharing
 
-> **On the jury? Start at <https://peal-sealed-auction.vercel.app/judge>.** No wallet, no account, no funds. It reads the two settled auctions live, and one button runs 19 attacks and 8 controls against the deployed testnet contracts (forged, early, replayed and edited releases, one member alone, a bid to the wrong committee) and shows the contract's own error names. Two of them are checks in your browser, and are marked so. It also shows one thing the contract does accept. The same from a terminal: `npm run judge:live`.
+> **On the jury? Start at <https://peal-sealed-auction.08quant.workers.dev/judge>.** No wallet, no account, no funds. It reads the two settled auctions live, and one button runs 19 attacks and 8 controls against the deployed testnet contracts (forged, early, replayed and edited releases, one member alone, a bid to the wrong committee) and shows the contract's own error names. Two of them are checks in your browser, and are marked so. It also shows one thing the contract does accept. The same from a terminal: `npm run judge:live`.
 
 QoreChain "Build Before Q-Day" Developer Fest · category **Encrypted Apps** · live on the QoreChain testnet (`qorechain-diana`) · Apache-2.0
 
 | | |
 |---|---|
-| **Live site** | <https://peal-sealed-auction.vercel.app> (testnet; the app is at `/auctions.html`). The same build, with the same headers and rewrites, also runs on your machine: clone ([Try it](#try-it)), then `npm ci && npm run web:build && npm run web:preview` and open <http://localhost:4173> |
+| **Live site** | <https://peal-sealed-auction.08quant.workers.dev> (testnet; the app is at `/auctions.html`). The same build, with the same headers and rewrites, also runs on your machine: clone ([Try it](#try-it)), then `npm ci && npm run web:build && npm run web:preview` and open <http://localhost:4173> |
 | **Open demo auction** | `0x53537D8510AD0567F6E44613257Ae7b513395646` ([explorer](https://explore.qore.network/address/qor12dfhmpgs45zk0ahygcfj27h8k5fnj4jx93y0kj)), open for sealed bids until **17 December 2026, 00:00 UTC** |
 | **Settled on the testnet** | two whole auctions, each checkable in your browser: [16 Nov run](#testnet-demo-run-2026-11-16) (`0x9CbA…c124`) and the [first open demo](#the-first-open-demo-settled-2026-11-23) (`0x9A98…c7B4`, three visitor bids) |
 | **Video** (up to 3 min) | linked on the [project page](https://build.qorechain.io/p/peal-sealed-auction); its source is in [`docs/video/`](docs/video/) |
@@ -42,7 +42,7 @@ As a result:
 
 | Criterion | Where to check it |
 |---|---|
-| Works as described | [`/judge`](https://peal-sealed-auction.vercel.app/judge), with nothing to fund; [Try it in 5 minutes](#try-it-in-5-minutes) on the live site; two settled auctions that the results page re-verifies in your browser; `npm run e2e:local` and `npm run web:smoke` run a whole auction locally |
+| Works as described | [`/judge`](https://peal-sealed-auction.08quant.workers.dev/judge), with nothing to fund; [Try it in 5 minutes](#try-it-in-5-minutes) on the live site; two settled auctions that the results page re-verifies in your browser; `npm run e2e:local` and `npm run web:smoke` run a whole auction locally |
 | QoreChain tech, in the repo and on chain | [The category's requirements, with evidence](#the-categorys-requirements-with-evidence); every kit and network feature with its evidence in [`docs/kits.md`](docs/kits.md); `npm run evidence` re-checks every recorded transaction through the `qore` CLI (on 24 November: 33 of 33 native transactions with a verified ML-DSA-87 layer, 73 of 73 EVM transactions succeeded) |
 | Post-quantum correctness and security | [`docs/PQC.md`](docs/PQC.md): every `pqcVerify` and `pqcKeyStatus` call, what it protects, its tests and a testnet transaction; [`THREAT_MODEL.md`](THREAT_MODEL.md): every attack, what stops it and the test |
 | Originality | Threshold-shared bid keys under ML-KEM, ML-DSA-checked releases, and decryption by the contract itself, instead of QoreChain's one-auction-key recipe ([In one minute](#in-one-minute)); what came from the author's earlier project is listed in [Prior work](#prior-work) |
@@ -52,15 +52,15 @@ As a result:
 
 You need a browser and about 1 test QOR. Nothing to install.
 
-1. Open <https://peal-sealed-auction.vercel.app> and press **Try it with a guest account**. *Create a guest account* makes a testnet account in your browser.
+1. Open <https://peal-sealed-auction.08quant.workers.dev> and press **Try it with a guest account**. *Create a guest account* makes a testnet account in your browser.
 2. Fund it with about 1 QOR: press **Copy qor1 address** in the drawer, then **Dashboard faucet** (sign in with your QoreChain account; its form takes the `qor1…` address and rejects a `0x…` one), or approve one transfer in QoreX. Press **Check balance**.
 3. Press **Place a sealed bid**. On the bid page, **Check every member's keys** shows three green checks in a couple of seconds: each member's ML-DSA-87 key from the chain, its ML-KEM-1024 key from the registry, and its signed card.
 4. Enter a quantity and a price limit, then **Seal in this browser and commit**. The page claims 1,000 PEAL-T from the demo faucet if you have none, registers your ML-DSA-87 key, opens one EVM window scoped to the three contracts it calls, and commits. The drawer closes when it is done, and the page shows your ciphertext, the three 1,752-byte envelopes and explorer links. Your escrow is public, so it is rounded up to a shared bucket; what you do not pay comes back.
 5. **Watch the results**: your bid is listed as yours, still sealed. No single committee member can read it, and the contract accepts releases only after bidding closes on 17 December. Two members together could combine their shares off chain earlier, so confidentiality assumes fewer than two collude; in this demo one owner holds all three member keys (see [Honest limits](#honest-limits) and [`THREAT_MODEL.md`](THREAT_MODEL.md)).
 
 To see what happens after the close, open a settled auction on the results page and press **Check it in this browser**. It verifies every release and reopens every bid itself, in a few seconds:
-- [the 16 November run](https://peal-sealed-auction.vercel.app/results.html?auction=0x9CbA5CFAB2C18a939536CF02906dD543B85Ec124): two bids, member 3 offline, a forged release refused;
-- [the first open demo](https://peal-sealed-auction.vercel.app/results.html?auction=0x9A98Fc3b3B5078Bd22bAE5fb937395Ba1AE8c7B4): three bids from visitors' guest accounts, settled on 23 November.
+- [the 16 November run](https://peal-sealed-auction.08quant.workers.dev/results.html?auction=0x9CbA5CFAB2C18a939536CF02906dD543B85Ec124): two bids, member 3 offline, a forged release refused;
+- [the first open demo](https://peal-sealed-auction.08quant.workers.dev/results.html?auction=0x9A98Fc3b3B5078Bd22bAE5fb937395Ba1AE8c7B4): three bids from visitors' guest accounts, settled on 23 November.
 
 The steps were last run on 24 November 2026 (UTC), on the production build with Vercel's headers and rewrites, by two new guests made in the page (desktop and phone viewports). Each committed a sealed bid with a bucketed escrow (bids 5 and 6: `0xd67bd2ad…7326`, `0x9acab34e…f07a`) for 0.36 QOR, and still saw it as "you, sealed" after a reload (`fixesTest` in the file below). The two slow checks, measured in headless Chromium on one machine and connection against the testnet, before on the live site and after on this build:
 
@@ -269,28 +269,24 @@ A member running the older reader flags such a bid, and if all members do, the b
 
 | Where | How it gets the new reader |
 |---|---|
-| Committee page on <https://peal-sealed-auction.vercel.app> | Vercel redeploys on each push to `main`; a tab opened earlier must be reloaded |
+| Committee page on <https://peal-sealed-auction.08quant.workers.dev> | `npm run deploy:cf` after the change is merged; a tab opened earlier must be reloaded |
 | `npm run testnet -- settle` (how the demo auctions are opened) and `npm run testnet -- demo` | runs from the owner's checkout: `git pull` before running it |
 | `npm run committee` (the daemon) | a running process keeps the old code: `git pull`, then restart it |
 
 The vault itself is a separate contract in Peal Bidder. **It is not audited.** When this was written, the reader had opened a prototype vault's bid on a local chain only, not on the testnet. What a stolen key can still do: [`THREAT_MODEL.md`](THREAT_MODEL.md#bids-made-through-a-vault).
 
-## Hosting on Vercel
+## Hosting
 
-The repository is ready to import in Vercel as it is: `vercel.json` holds everything, and no environment variables or secrets are needed. Vercel's free tier is enough. A clean clone builds with exactly these commands (checked on 21 November 2026).
-
-1. In Vercel, *Add New… → Project*, and import `Adityaakr/peal-sealed-auction` from GitHub.
-2. Keep the project name `peal-sealed-auction`, so the site is <https://peal-sealed-auction.vercel.app>. Leave *Framework Preset* on *Other*, *Root Directory* on `./`, and the build and output settings untouched: `vercel.json` sets them. No environment variables.
-3. *Deploy*. The site opens on the landing page, on the testnet. Every push to `main` redeploys it.
+The site runs on Cloudflare Workers (free plan) at <https://peal-sealed-auction.08quant.workers.dev>. `npm run deploy:cf` builds it and deploys it, and no environment variables or secrets are needed: see [`docs/deploy.md`](docs/deploy.md). `vercel.json` is still the one place the rewrites and headers are written: the Worker (`cloudflare/worker.js`) reads it, and `scripts/cf-headers.ts` turns its headers into the `_headers` file for the static files. Vercel no longer builds the site: `vercel.json` turns its git deployments off.
 
 What `vercel.json` does:
 - **Build:** `npm ci` (with the git-over-https rewrite the toolkit dependency needs), then `npm run web:build`; it serves `apps/web/dist`.
 - **Rewrites:** QoreChain's REST API and CometBFT RPC send no CORS headers, so the pages reach them through same-origin paths. `/rest/…` forwards only the routes the pages read (the PQC key, account and window routes, balances, account numbers, and the transaction search), the same list as `proxy/allowlist.ts`. `/rpc` forwards to the CometBFT RPC, which the guest account uses to broadcast its hybrid-signed messages. The EVM RPC allows browsers directly. Nothing is forwarded anywhere else, and the proxy holds no keys.
 - **Headers:** a Content-Security-Policy that allows scripts only from the site (plus `'wasm-unsafe-eval'`, because the SDK compiles a WebAssembly hasher; it does not allow `eval`), fonts from Fontshare and Google Fonts, and connections only to the site and the EVM RPC. Framing is refused.
 
-To check a build the way Vercel serves it, with the same headers and rewrites: `npm run web:build && npm run web:preview`, then <http://localhost:4173/?net=testnet>.
+To check a build the way it is served, with the same headers and rewrites: `npm run web:build && npm run web:preview`, then <http://localhost:4173/?net=testnet>.
 
-To point the hosted site at a new demo auction: `npm run testnet -- create --buyback --demo --until <UTC time> --release-seconds 86400 --max-bids 32`, commit the updated `apps/web/public/config.testnet.json`, and Vercel redeploys.
+To point the hosted site at a new demo auction: `npm run testnet -- create --buyback --demo --until <UTC time> --release-seconds 86400 --max-bids 32`, commit the updated `apps/web/public/config.testnet.json`, and run `npm run deploy:cf`.
 
 ## A sealed bond issue only post-quantum accounts can hold
 
@@ -352,7 +348,7 @@ What is protected, against whom, and what is not: [`THREAT_MODEL.md`](THREAT_MOD
 | `apps/web/` | Landing page, and the auctions, issuer, bidder, committee, results and judge pages (Vite, plain TypeScript, the shared Peal design language) |
 | `apps/web/src/wallet/` | The wallet drawer: guest account, QoreX, MetaMask |
 | `apps/web/DESIGN.md`, `apps/web/src/landing*` | The landing page's identity and its diagrams |
-| `vercel.json`, `scripts/web-preview.ts` | Hosting on Vercel, and a local preview with the same headers and rewrites |
+| `vercel.json`, `wrangler.jsonc`, `cloudflare/worker.js`, `scripts/cf-headers.ts`, `scripts/web-preview.ts` | Hosting on Cloudflare Workers (rewrites and headers from `vercel.json`), and a local preview with the same headers and rewrites |
 | `apps/web/src/judge.ts`, `client/judge.ts`, `client/attempts.ts` | The judge page, its attempts, and the copyable module they use |
 | `scripts/judge-live.ts`, `scripts/judge-smoke.ts`, `test-ts/fixtures/` | The attempts from a terminal, and the page in headless Chromium, live or on recorded testnet answers |
 | `apps/committee/` | The member step and the member daemon |
